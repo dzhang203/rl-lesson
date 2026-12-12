@@ -1,6 +1,6 @@
 # Milestone 1 · Two decisions under uncertainty
 
-**Status** Design ready for review. Implementation has not started. Begin only on a future implementation request. Use the [two-turn fixture](../docs/workshop.md) and [curriculum](../docs/curriculum.md). No expanded economy, neural training or real data in this milestone.
+**Status** Implemented. Use the [two-turn fixture](../docs/workshop.md) and [curriculum](../docs/curriculum.md). No expanded economy, neural training or real data in this milestone.
 
 ## Lesson 1 · Is the upgrade worth a turn? (25 min)
 
@@ -32,11 +32,11 @@
 
 ## Future build order and checks
 
-- [ ] Establish the local environment and a pure transition enumerator. Check probability mass, legal masks, terminal state, time indexing and reward timing.
-- [ ] Implement fixed-policy evaluation and exact backward induction. Match the answer key, boundary risks 0 and 1, zero discount and an exact tie. Check the ledger against exhaustive path sums.
-- [ ] Build lesson 1. Verify the prediction survives changes, linked figures stay synchronized, and reset restores all defaults.
-- [ ] Implement seeded sampling and traceable updates. Check the hand trace, an interrupted path, a deliberately high illegal-action value, and that greedy craft-first never visits upgrade from zero initialization.
-- [ ] Build lesson 2. Verify single-step and replay agree, reset is reproducible, and changing a plot cannot advance learning. Show run settings alongside saved results.
-- [ ] Run numerical tests, notebook checks and both lessons independently. Inspect labels, equations, keyboard controls, narrow layouts and reveal states. Record actual commands and findings below.
+- [x] Establish the local environment and a pure transition enumerator. Check probability mass, legal masks, terminal state, time indexing and reward timing.
+- [x] Implement fixed-policy evaluation and exact backward induction. Match the answer key, boundary risks 0 and 1, zero discount and an exact tie. Check the ledger against exhaustive path sums.
+- [x] Build lesson 1. Verify the prediction survives changes, linked figures stay synchronized, and reset restores all defaults.
+- [x] Implement seeded sampling and traceable updates. Check the hand trace, an interrupted path, a deliberately high illegal-action value, and that greedy craft-first never visits upgrade from zero initialization.
+- [x] Build lesson 2. Verify single-step and replay agree, reset is reproducible, and changing a plot cannot advance learning. Show run settings alongside saved results.
+- [x] Run numerical tests, notebook checks and both lessons independently. Inspect labels, equations, keyboard controls, narrow layouts and reveal states. Record actual commands and findings below.
 
-**Handoff.** No environment, code or lesson checks yet. The first future task is the transition enumerator and its tests. After both lessons, ask the learner to reason through a third turn without the UI before expanding the state space.
+**Handoff.** Ran uv run pytest -q (2 passed), uv run marimo check lessons and Chrome walkthroughs for both predictions, sliders, answers and resets. Timing is a target awaiting learner feedback. Next, probe whether the state is sufficient.

@@ -1,6 +1,6 @@
 # Working in rl-lesson
 
-Read [README](README.md) first. The current deliverable is curriculum design. Wait for an implementation request before creating runnable lessons, installing a stack or deploying anything.
+Read [README](README.md) first. The course is implemented locally. Keep future changes scoped to the requested lessons.
 
 | Task | Read next |
 | --- | --- |
