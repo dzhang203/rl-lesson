@@ -5,3 +5,7 @@ __pycache__/
 .ruff_cache/
 __marimo__/
 .DS_Store
+dist/
+node_modules/
+.wrangler/
+.dev.vars*

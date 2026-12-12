@@ -1,0 +1,11 @@
+{
+  "name": "rl-lesson",
+  "private": true,
+  "scripts": {
+    "build": "uv sync --locked && uv run --locked python scripts/export_course.py",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}

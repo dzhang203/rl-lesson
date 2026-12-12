@@ -72,3 +72,9 @@ uv run marimo check lessons/
 With the gallery running on port 2792 and Chrome installed, run `uv run --with playwright python scripts/check_browser.py` for an automated interaction check.
 
 The curriculum includes optional research projects beyond the runnable exercises. For example, lesson 9 compares trained synthetic choice models and describes an LLM experiment. Lesson 12 uses small strategic games and lesson 13 differentiates a specified response rule. They do not train a large population of neural agents. See the [build log](plans/002-course.md).
+
+## Hosted course
+
+Open the [hosted course](https://rl.dazhang.app/) with the shared password. The lessons run in the browser. Signs of model behavior in the lessons come from synthetic data.
+
+Cloudflare Workers serves the WebAssembly build. Build it with `npm ci` and `npm run build`, then deploy it with `npm run deploy`. The build uses uv and packages the shared Python code and saved transformer predictions as a browser-compatible wheel. The Worker reads `SITE_PASSWORD` and `SESSION_SECRET` from Cloudflare secrets and checks sessions before serving lesson pages or assets.

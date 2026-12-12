@@ -1,0 +1,17 @@
+{
+  "name": "rl-lesson",
+  "main": "deploy/worker.mjs",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "rl.dazhang.app", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "ratelimits": [
+    { "name": "LOGIN_LIMIT", "namespace_id": "14271", "simple": { "limit": 10, "period": 60 } }
+  ]
+}
