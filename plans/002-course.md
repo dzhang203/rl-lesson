@@ -4,7 +4,7 @@ Use the core path in the [curriculum](../docs/curriculum.md). Each stage must re
 
 - [x] 3–5 · After the exact and sampled comparison, isolate hidden skill, follow-up and planning assumptions.
 - [x] 6–9 · Compare observationally equivalent tastes, mixtures, intervention support and sequence predictions.
-- [ ] 10–11 · Hold primitives fixed and diagnose value and policy errors.
+- [x] 10–11 · Hold primitives fixed and diagnose value and policy errors.
 - [ ] 12–14 · Introduce peers, delayed response and calendar decisions. Reconcile receipts across cohorts.
 
 Check the rendered lessons, links, answer keys and local start instructions. Record limits and handoff below.
