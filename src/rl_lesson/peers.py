@@ -11,9 +11,9 @@ def kits(rounds, staggered):
     a = b = 0
     rows = []
     for t in range(rounds):
-        a, b = 1 - b, b if staggered else 1 - a
-        if staggered:
-            b = 1 - a
+        previous_a = a
+        a = 1 - b
+        b = 1 - (a if staggered else previous_a)
         rows.append((t + 1, a, b, a * (1 - 1.5 * b), b * (1 - 1.5 * a)))
     return rows
 

@@ -37,6 +37,7 @@ def screen(risk, discount, cost, chance, path):
             risk,
         ),
         f"**Follow {path.lower()} → craft.** Trace both possible paths. The first reward is paid even if play stops.",
+        tree(h, discount, cost, path),
         table(
             ["First move", "Branch", "Chance", "Return", "Weighted"],
             [
@@ -63,3 +64,26 @@ def screen(risk, discount, cost, chance, path):
         ),
         "The chart assumes you act optimally **after** the first choice. Changing the fixed policy affects the table alone.",
     )
+
+
+def tree(h, discount, cost, path):
+    import marimo as mo
+
+    svg = '<svg viewBox="0 0 660 228" role="img" aria-label="Decision tree showing both first moves and their chance of interruption" style="width:100%;font:14px system-ui">'
+    svg += '<text x="10" y="110" fill="currentColor">Basic</text><text x="10" y="129" fill="currentColor">2 turns</text>'
+    for action, center, r, y, color in [
+        ("Craft", 58, 3, 3, "#079782"),
+        ("Upgrade", 170, -cost, 8, "#db6934"),
+    ]:
+        weight = 4 if path == action else 1.3
+        svg += f'<path d="M 70 114 L 132 {center} H 150" fill="none" stroke="{color}" stroke-width="{weight}"/>'
+        svg += f'<rect x="150" y="{center - 30}" width="140" height="60" rx="10" fill="{color}" fill-opacity=".12" stroke="{color}" stroke-width="{weight}"/>'
+        svg += f'<text x="220" y="{center - 5}" text-anchor="middle" fill="currentColor">{action} ({r:+g})</text><text x="220" y="{center + 17}" text-anchor="middle" fill="currentColor">Q = {r + discount * (1 - h) * y:.3f}</text>'
+        for j, prob, label, value in [
+            (-1, h, "Stop", r),
+            (1, 1 - h, f"Craft {y}", r + discount * y),
+        ]:
+            end = center + 22 * j
+            svg += f'<path d="M290 {center} L350 {end} H380" fill="none" stroke="{color}" stroke-width="{1 + 4 * prob}"/>'
+            svg += f'<text x="390" y="{end + 5}" fill="currentColor">{prob:.0%}　{label}</text><text x="645" y="{end + 5}" text-anchor="end" fill="currentColor">G = {value:.3f}</text>'
+    return mo.Html(svg + "</svg>")

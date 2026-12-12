@@ -59,3 +59,56 @@ def screen(mix, steps, representation, target):
         ),
         f"**One-step search check**　If a leaf evaluator supplies {b:.3f} for the upgraded craft, looking ahead gives −1 + 0.855 × {b:.3f} = {-1 + 0.855 * b:.3f}. Replacing the leaf with the known payoff 8 recovers {u:.3f}.",
     )
+
+
+def search(budget, prior, error, seed=37):
+    """Two root edges, sampled interruptions, leaf evaluator with controlled bias."""
+    rng = np.random.default_rng(seed)
+    priors = np.array([1 - prior, prior])
+    counts = np.zeros(2, int)
+    means = np.zeros(2)
+    trace = []
+    for step in range(budget):
+        bonus = 3 * priors * np.sqrt(step + 1) / (1 + counts)
+        # Visit both edges once before comparing their utility estimates.
+        i = (
+            int(priors.argmax())
+            if step == 0
+            else int(counts.argmin())
+            if step == 1
+            else int((means + bonus).argmax())
+        )
+        result = (3, -1)[i] + 0.95 * (rng.random() >= 0.1) * (3, 8 + error)[i]
+        counts[i] += 1
+        means[i] += (result - means[i]) / counts[i]
+        trace.append((*counts, *means, i, result))
+    return np.array(trace)
+
+
+def search_screen(budget, prior, error):
+    t = search(budget, prior / 100, error)
+    x = np.arange(1, budget + 1)
+    return stack(
+        "### Optional · search at the first decision\nWe sample a chance branch on each visit. Start with the preferred move, then try the other. Thereafter select the larger of mean return plus 3 × prior × √(total visits + 1) / (1 + action visits). Add a controlled error only to the upgraded leaf. This is a one-decision illustration of policy-guided search.",
+        lines(
+            x,
+            {"Upgrade visits": 100 * t[:, 1] / x, "Prior": np.full(budget, prior)},
+            "Simulator calls",
+            "Share (%)",
+        ),
+        table(
+            ["Call", "Move", "Sample G", "Craft Q", "Upgrade Q"],
+            [
+                (
+                    i + 1,
+                    ["Craft", "Upgrade"][int(row[4])],
+                    f"{row[5]:.2f}",
+                    f"{row[2]:.2f}" if row[0] else "—",
+                    f"{row[3]:.2f}" if row[1] else "—",
+                )
+                for i, row in enumerate(t)
+                if i < 3 or i >= max(3, budget - 3)
+            ],
+        ),
+        "The table shows the first and last calls. More visits reduce sampling noise. They cannot correct a systematically wrong evaluator. Compare visit share with the exact 0.275 advantage.",
+    )

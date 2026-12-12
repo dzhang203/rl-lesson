@@ -95,5 +95,25 @@ At first-move fraction m, what multiplies w inside the shared update direction? 
     return
 
 
+@app.cell
+def _(mo, prediction, ui):
+    mo.stop(prediction.value is None)
+    search_settings = ui.controls(
+        [
+            ("budget", "Simulator calls", 4, 200, 4, 40),
+            ("prior", "Upgrade prior (%)", 5, 95, 5, 40),
+            ("error", "Upgraded leaf bias", -3.0, 3.0, 0.5, 0.0),
+        ]
+    )
+    ui.stack("### Try policy-guided search · optional", *search_settings.values())
+    return (search_settings,)
+
+
+@app.cell
+def _(lab, search_settings):
+    lab.search_screen(**search_settings.value)
+    return
+
+
 if __name__ == "__main__":
     app.run()

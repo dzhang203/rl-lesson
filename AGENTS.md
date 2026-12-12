@@ -23,13 +23,13 @@ Read [README](README.md) first. The course is implemented locally. Keep future c
 - Distinguish population heterogeneity, indirect peer effects, direct strategic interaction and designer adaptation. Test these separately. Keep synthetic persona output separate from observed human evidence.
 - Diagnose solver error with known primitives and behavioral error on held-out rule changes. Budget for both. A high-return agent can serve as an exploit tester even if its behavior is implausible.
 
-## Future implementation conventions
+## Implementation conventions
 
-Follow the local neural-nets-transformers teaching format. Prefer uv, marimo and NumPy for CPU-first lessons, adding PyTorch when approximation needs it. Keep narrative, controls and plots in lessons/ and reusable mechanics, solvers and estimators under src/rl_lesson/. Put focused tests in tests/. These are proposed paths.
+Follow the local neural-nets-transformers teaching format. Prefer uv, marimo and NumPy for CPU-first lessons, adding PyTorch when approximation needs it. Keep narrative, controls and plots in lessons/ and reusable mechanics, solvers and estimators under src/rl_lesson/. Put focused tests in tests/. These are the current paths.
 
 - Each lesson should run independently with a fixed seed and local inputs. Provide reset, step and replay where meaningful. Separate explicit simulation or fitting actions from inexpensive display changes. Mark stale results when inputs change.
 - Test against enumerated examples before scaling. Check probability mass, ledger conservation including sources and sinks, action masks, timing, censoring, leakage and seeded reproducibility. Check an intentionally broken case.
 - Inspect the rendered lesson and exercise its controls. Mathematical tests alone cannot validate an explanation. Record what was actually checked.
 - Preserve the exact baseline as methods grow. Report solver quality and human forecast quality separately. Never interpret a simulator optimum as a measured effect on people.
 
-Keep stable decisions in docs/ and milestone status in plans/. Use the foundation plan first. Update checkboxes and handoff notes with actual results, remaining limitations and the next action. Write later implementation plans after reviewing the prior milestone. Keep work scoped to the requested milestone.
+Keep stable decisions in docs/ and milestone status in plans/. See [the sequential build log](plans/002-course.md) for the implementation handoff. Update checkboxes and handoff notes with actual results, remaining limitations and the next action. Write later implementation plans after reviewing the prior milestone. Keep work scoped to the requested milestone.

@@ -52,7 +52,12 @@ def lines(x, series, xlabel, ylabel, at=None):
     x = np.asarray(x)
     lo, hi = np.min(list(series.values())), np.max(list(series.values()))
     pad = max((hi - lo) * 0.08, 0.001)
-    lo, hi = lo - pad, hi + pad
+    lo, hi = max(0, lo - pad) if lo >= 0 else lo - pad, hi + pad
+
+    def tick(v):
+        if abs(v) >= 1000:
+            return f"{v / 1000:.3g}k"
+        return f"{v:.4g}"
 
     def X(t):
         return 75 + 580 * (t - x.min()) / max(1e-10, np.ptp(x))
@@ -60,19 +65,17 @@ def lines(x, series, xlabel, ylabel, at=None):
     def Y(v):
         return 190 - 170 * (v - lo) / (hi - lo)
 
-    svg = f'<svg viewBox="0 0 680 237" style="width:100%;font:13px system-ui" role="img" aria-label="{escape(ylabel)} by {escape(xlabel)}">'
+    svg = f'<svg viewBox="0 0 680 237" style="width:100%;min-width:490px;font:13px system-ui" role="img" aria-label="{escape(ylabel)} by {escape(xlabel)}">'
     for t in np.linspace(lo, hi, 5):
-        svg += f'<path d="M75 {Y(t)}h580" stroke="currentColor" opacity=".14"/><text x="67" y="{Y(t) + 4}" text-anchor="end" fill="currentColor">{t:.3g}</text>'
-    for t in np.linspace(x.min(), x.max(), 5):
-        svg += f'<text x="{X(t)}" y="209" text-anchor="middle" fill="currentColor">{t:.3g}</text>'
+        svg += f'<path d="M75 {Y(t)}h580" stroke="currentColor" opacity=".14"/><text x="67" y="{Y(t) + 4}" text-anchor="end" fill="currentColor">{tick(t)}</text>'
+    for t in x[np.unique(np.linspace(0, len(x) - 1, 5).round().astype(int))]:
+        svg += f'<text x="{X(t)}" y="209" text-anchor="middle" fill="currentColor">{tick(t)}</text>'
     svg += f'<text x="365" y="232" text-anchor="middle" fill="currentColor">{escape(xlabel)}</text>'
     if at is not None:
         svg += f'<path d="M{X(at)} 15v175" stroke="currentColor" stroke-dasharray="4 4"/>'
     legend = ""
     for c, (name, values) in zip(colors, series.items(), strict=False):
-        legend += (
-            f'<span style="margin-right:18px"><b style="color:{c}">━━</b> {escape(name)}</span>'
-        )
+        legend += f'<span style="margin-right:18px;white-space:nowrap"><b style="color:{c}">━━</b> {escape(name)}</span>'
         pts = list(zip(x, values, strict=True))
         path = " ".join(f"{X(t):.2f},{Y(v):.2f}" for t, v in pts)
         svg += f'<polyline points="{path}" stroke="{c}" stroke-width="3" fill="none"/>'
@@ -80,7 +83,7 @@ def lines(x, series, xlabel, ylabel, at=None):
             radius = 5 if at is not None and np.isclose(t, at) else 4 if len(x) < 16 else 1.5
             svg += f'<circle cx="{X(t)}" cy="{Y(v)}" r="{radius}" fill="{c}"><title>{escape(name)} · {t:.3g} → {v:.4g}</title></circle>'
     return mo.Html(
-        f'<div style="padding:12px;border:1px solid #879ea555;border-radius:12px"><b>{escape(ylabel)}</b><div style="font-size:13px">{legend}</div>{svg}</svg></div>'
+        f'<div style="padding:12px;border:1px solid #879ea555;border-radius:12px"><b>{escape(ylabel)}</b><div style="font-size:13px">{legend}</div><div style="overflow:auto">{svg}</svg></div></div>'
     )
 
 
