@@ -5,6 +5,7 @@ from html import escape
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,10 +59,8 @@ rl_lesson = ["*.json"]
             )
             destination = f"{lesson.stem}.html"
             run(
-                "uv",
-                "run",
-                "--locked",
-                "--no-sync",
+                sys.executable,
+                "-m",
                 "marimo",
                 "export",
                 "html-wasm",

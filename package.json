@@ -2,7 +2,7 @@
   "name": "rl-lesson",
   "private": true,
   "scripts": {
-    "build": "uv sync --locked && uv run --locked python scripts/export_course.py",
+    "build": "uv run --locked --isolated --only-group export python scripts/export_course.py",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
