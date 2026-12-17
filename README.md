@@ -77,4 +77,4 @@ The curriculum includes optional research projects beyond the runnable exercises
 
 Open the [hosted course](https://rl.dazhang.app/) with the shared password. The lessons run in the browser. Signs of model behavior in the lessons come from synthetic data.
 
-Cloudflare Workers serves the WebAssembly build. Build it with `npm ci` and `npm run build`, then deploy it with `npm run deploy`. The build uses uv and packages the shared Python code and saved transformer predictions as a browser-compatible wheel. The Worker reads `SITE_PASSWORD` and `SESSION_SECRET` from Cloudflare secrets and checks sessions before serving lesson pages or assets.
+Cloudflare Workers serves the WebAssembly build. Workers Builds publishes pushes to `main`. To build locally, run `npm ci` and `npm run build`, then deploy it with `npm run deploy`. The build uses uv and packages the shared Python code and saved transformer predictions as a browser-compatible wheel. The Worker reads `SITE_PASSWORD` and `SESSION_SECRET` from Cloudflare secrets and checks sessions before serving lesson pages or assets.
